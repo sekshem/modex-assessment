@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  bookings Booking[]
+
+  @@map("users")
+}
+
+model Slot {
+  id         String   @id @default(uuid())
+  name       String
+  startTime  DateTime @map("start_time")
+  totalSeats Int      @map("total_seats")
+  seatLayout Json?    @map("seat_layout")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  seats    Seat[]
+  bookings Booking[]
+
+  @@map("slots")
+}
+
+model Seat {
+  id         String   @id @default(uuid())
+  slotId     String   @map("slot_id")
+  seatNumber String   @map("seat_number")
+  status     SeatStatus @default(AVAILABLE)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  slot Slot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  @@unique([slotId, seatNumber])
+  @@map("seats")
+}
+
+enum SeatStatus {
+  AVAILABLE
+  RESERVED
+  BOOKED
+}
+
+model Booking {
+  id        String        @id @default(uuid())
+  userId    String        @map("user_id")
+  slotId    String        @map("slot_id")
+  seats     Json // Array of seat numbers or seat IDs
+  status    BookingStatus @default(PENDING)
+  version   Int           @default(1) // For optimistic locking
+  createdAt DateTime      @default(now()) @map("created_at")
+  expiresAt DateTime?     @map("expires_at")
+  failureReason String?   @map("failure_reason")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slot Slot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  @@index([slotId])
+  @@index([userId])
+  @@index([status])
+  @@index([expiresAt])
+  @@map("bookings")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  CANCELLED
+}
+

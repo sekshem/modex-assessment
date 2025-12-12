@@ -1,0 +1,112 @@
+.slot-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.slot-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #3498db;
+}
+
+.slot-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.slot-card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.slot-card-time {
+  font-size: 0.875rem;
+  color: #666;
+  white-space: nowrap;
+}
+
+.slot-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.slot-card-seats {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.seats-available {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #27ae60;
+}
+
+.seats-separator {
+  font-size: 1.25rem;
+  color: #999;
+}
+
+.seats-total {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #666;
+}
+
+.seats-label {
+  font-size: 0.875rem;
+  color: #999;
+  margin-left: 0.5rem;
+}
+
+.slot-card-availability {
+  width: 100%;
+}
+
+.availability-bar {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.availability-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #27ae60, #2ecc71);
+  transition: width 0.3s ease;
+}
+
+.slot-card-footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .slot-card {
+    padding: 1rem;
+  }
+
+  .slot-card-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .slot-card-title {
+    font-size: 1.125rem;
+  }
+}
+
